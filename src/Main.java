@@ -24,13 +24,31 @@ void main() {
     order.notifyAll(msg);
     System.out.println(customDrink.toString());
 
-    // lesson 5 - Strategy -payment:
+    // lesson 5 - Strategy - payment:
     OrderSubject payment = new OrderSubject();
     payment.addObserver(new EmployeeObserver("Číšník"));
     Checkout checkout = new Checkout(new CreditCardPayment());
     payment.notifyAll(checkout.processPayment(150, 4));
     checkout.setStrategy(new CashPayment());
     payment.notifyAll(checkout.processPayment(99, 2));
+
+    // lesson 6 - command - objednávky a platby v commandu:
+    System.out.println("--- lesson 6th / command: ---");
+    System.out.println("Objednávky (command):");
+    Command coffeeOrder = new OrderCommand(order, customDrink + " v " + CafeConfig.getInstance().getCafeName());
+    Command teaOrder = new OrderCommand(order, customDrink2 + " v " + CafeConfig.getInstance().getCafeName());
+    coffeeOrder.execute();
+    teaOrder.execute();
+    System.out.println("Platby (command):");
+    checkout.setStrategy(new CreditCardPayment());
+    Command payByCard = new PaymentCommand(payment, checkout, 139, 6);
+    checkout.setStrategy(new CashPayment());
+    Command payByCash = new PaymentCommand(payment, checkout, 159, 7);
+    payByCard.execute();
+    payByCash.execute();
+
+    //lesson 7
+
 
 
 }
