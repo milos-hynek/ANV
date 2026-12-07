@@ -5,17 +5,23 @@ void main() {
     // to see how IntelliJ IDEA suggests fixing it.
 
     // lesson 1 - singleton:
+    System.out.println("--- lesson 1st / singleton: ---");
     System.out.println("Název kavárny: " + CafeConfig.getInstance().getCafeName());
 
     // lesson 2 - factory:
+    System.out.println("--- lesson 2nd / factory: ---");
     Drink tea = DrinkFactory.createDrink("tea");
     Drink coffee = DrinkFactory.createDrink("coffee");
     System.out.println(tea.serve());
     System.out.println(coffee.serve());
+
     // lesson 3 - builder
+    System.out.println("--- lesson 3rd / builder: ---");
     CustomDrinkBuilder customDrink =  new CustomDrinkBuilder.Builder("coffee").milk().caramel().build();
     System.out.println(customDrink.toString());
+
     // lesson 4 - Observer
+    System.out.println("--- lesson 4th / Observer: ---");
     OrderSubject order = new OrderSubject();
     order.addObserver(new EmployeeObserver("Barista"));
     order.addObserver(new EmployeeObserver("Číšník"));
@@ -25,6 +31,7 @@ void main() {
     System.out.println(customDrink.toString());
 
     // lesson 5 - Strategy - payment:
+    System.out.println("--- lesson 5th / Strategy: ---");
     OrderSubject payment = new OrderSubject();
     payment.addObserver(new EmployeeObserver("Číšník"));
     Checkout checkout = new Checkout(new CreditCardPayment());
@@ -47,8 +54,12 @@ void main() {
     payByCard.execute();
     payByCash.execute();
 
-    //lesson 7
-
+    //lesson 7 - Decorator - vlastni hrnek a se sebou
+    System.out.println("--- lesson 7th / decorator: ---");
+    customDrink = new OwnMugDecorator(new ToGoDecorator(customDrink));
+    System.out.println(customDrink.toString());
+    customDrink2 = new OwnMugDecorator(customDrink2);
+    System.out.println(customDrink2.toString());
 
 
 }

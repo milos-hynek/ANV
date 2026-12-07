@@ -8,6 +8,9 @@ public class CustomDrinkBuilder {
     private boolean sugar;
     private boolean caramel;
 
+    // Potřebné pro dědění dekorátorů (např. CustomDrinkDecorator)
+    protected CustomDrinkBuilder() {
+    }
     // Privátní konstruktor, který přebírá data z Builderu
     private CustomDrinkBuilder(Builder builder) {
         this.base = builder.base;
