@@ -22,7 +22,15 @@ void main() {
     CustomDrinkBuilder customDrink2 =  new CustomDrinkBuilder.Builder("tea").sugar().build();
     String msg = "Nová objednávka: "+customDrink2.toString() + " v pobočce "+CafeConfig.getInstance().getCafeName();
     order.notifyAll(msg);
-    
     System.out.println(customDrink.toString());
+
+    // lesson 5 - Strategy -payment:
+    OrderSubject payment = new OrderSubject();
+    payment.addObserver(new EmployeeObserver("Číšník"));
+    Checkout checkout = new Checkout(new CreditCardPayment());
+    payment.notifyAll(checkout.processPayment(150, 4));
+    checkout.setStrategy(new CashPayment());
+    payment.notifyAll(checkout.processPayment(99, 2));
+
 
 }
