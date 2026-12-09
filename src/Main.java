@@ -64,7 +64,6 @@ void main() {
 
     // lesson 8 - state
     System.out.println("--- lesson 8th / state: ---");
-
     CafeTable table1 = new CafeTable();
     System.out.println("Rezervace 10:00");
     table1.reserve(LocalTime.of(10, 0));
@@ -77,5 +76,13 @@ void main() {
     System.out.println("Obsazení stolu bez času");
     table1.occupy();
     System.out.println("Stav stolu ihned poté: "+table1.getStatus()); // OCCUPIED
+    // lesson 9 - template a composite
+    System.out.println("--- lesson 9th / template & composite: ---");
+
+    DrinkOrder mobileOrder = new DrinkOrder();
+    mobileOrder.add(new Coffee());
+    mobileOrder.add(new Coffee("Latté"));
+    mobileOrder.add(new Tea());
+    mobileOrder.prepare();
 
 }
