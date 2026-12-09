@@ -1,3 +1,4 @@
+import java.time.LocalTime;
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 void main() {
@@ -61,5 +62,20 @@ void main() {
     customDrink2 = new OwnMugDecorator(customDrink2);
     System.out.println(customDrink2.toString());
 
+    // lesson 8 - state
+    System.out.println("--- lesson 8th / state: ---");
+
+    CafeTable table1 = new CafeTable();
+    System.out.println("Rezervace 10:00");
+    table1.reserve(LocalTime.of(10, 0));
+    System.out.println("Stav stolu v 10:05: "+table1.getStatus(LocalTime.of(10, 5)));  // RESERVED
+    System.out.println("Stav stolu v 10:10: "+table1.getStatus(LocalTime.of(10, 10))); // AVAILABLE
+    System.out.println("Obsazení stolu ve 12:00");
+    table1.occupy(LocalTime.of(12, 0));
+    System.out.println("Stav stolu v 13:30: "+table1.getStatus(LocalTime.of(13, 30))); // OCCUPIED
+    System.out.println("Stav stolu v 14:00: "+table1.getStatus(LocalTime.of(14, 0)));  // AVAILABLE
+    System.out.println("Obsazení stolu bez času");
+    table1.occupy();
+    System.out.println("Stav stolu ihned poté: "+table1.getStatus()); // OCCUPIED
 
 }
